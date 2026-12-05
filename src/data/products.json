@@ -1,132 +1,90 @@
 [
   {
-    "title": "Monitor Portátil Gamer 144hz 16 1080p Arzopa Z1fc Color Negro",
-    "description": "Monitor portátil Full HD con pantalla IPS y conectividad USB-C/HDMI. (Este lo encontre mas barato que el S1, y tiene 144hz! pero solo queda 1 en stock u.u)",
-    "url": "https://www.mercadolibre.cl/monitor-portatil-gamer-144hz-16-1080p-arzopa-z1fc-color-negro/p/MLC43959121?pdp_filters=item_id%3AMLC3197344716#origin%3Dshare%26sid%3Dshare%26wid%3DMLC3197344716",
-    "video": "assets/videos/arzopa_s1.mp4",
-    "images": [
-      "https://http2.mlstatic.com/D_NQ_NP_2X_984438-MLA99564275810_122025-F.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_739239-MLA96051101372_102025-F.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_694494-MLA96495067189_102025-F.webp"
-    ]
-  },
-  {
-    "title": "Monitor Arzopa Portátil S1 15.6",
-    "description": "Monitor portátil Full HD con pantalla IPS y conectividad USB-C/HDMI",
-    "url": "https://www.mercadolibre.cl/monitor-arzopa-portatil-s1-156-con-parlante-1080p-color-negro/p/MLC45801077?pdp_filters=item_id%3AMLC1572795743#origin%3Dshare%26sid%3Dshare%26wid%3DMLC1572795743",
-    "video": "assets/videos/arzopa_s1.mp4",
-    "images": [
-      "https://cdn.shopify.com/s/files/1/0570/9280/0675/files/s1-removebg-preview.webp",
-      "https://feyma.ar/wp-content/uploads/2025/07/37.png",
-      "https://computecheg.com/wp-content/uploads/2025/04/Nude-Boba-Milk-Tea-Logo-2025-05-17T171334.277.png"
-    ]
-  },
-  {
-    "title": "Logitech G502",
-    "description": "Ratón gaming con sensor HERO 25K, iluminación RGB y 11 botones programables para una experiencia de juego personalizada. La ruedita del mio ya esta muriendo... :c",
-    "url": "https://dust2.gg/producto/mouse-de-juego-logitech-g-series-lightspeed-g502-negro/",
+    "title": "SanDisk microSD Express 512GB para Nintendo Switch 2",
+    "description": "Tarjeta microSD Express de 512GB para ampliar el almacenamiento de la Switch 2, con velocidades de lectura de hasta 880 MB/s y escritura de hasta 650 MB/s.",
+    "url": "https://www.amazon.com/-/es/dp/B0DTQ35NH6?th=1",
     "video": "",
+    "price": "US$155 con envío a Chile",
+    "shipping": "~2 semanas",
     "images": [
-      "https://cdnx.jumpseller.com/cibertech/image/66425148/resize/1500/1500?1755040979",
-      "https://cdnx.jumpseller.com/gtigx1/image/19900406/resize/640/640?1634678226",
-      "https://paradagamer.com/storage/media/large_7XqqzARLi9Ea3XQscSxUa8GDgQwqYaHI95Xmxh3Z.webp"
+      "https://m.media-amazon.com/images/I/715+gEiTloL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/71GCVJ55-8L._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/71MEUpWr09L._AC_SL1000_.jpg"
     ]
   },
   {
-    "title": "Zapatillas Grand Court Alpha",
-    "description": "Zapatillas clásicas de estilo retro con diseño elegante y cómodo para uso diario. Calzo US 9.",
-    "url": "https://www.adidas.cl/zapatillas-grand-court-alpha/JH7234.html?forceSelSize=US+9",
-    "video": "assets/videos/zapatillas.webm",
+    "title": "Metaphor: ReFantazio SteelBook Edition Nintendo Switch 2",
+    "description": "RPG de fantasía de los creadores de Persona. Edición con caja metálica SteelBook; el juego físico es una game-key card que requiere descarga.",
+    "url": "https://www.amazon.com/-/es/dp/B0HHGDQ83K?th=1",
+    "video": "assets/videos/metaphor.webm",
+    "price": "US$68 con envío a Chile",
+    "shipping": "~10 días",
     "images": [
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/0097f3ff76284283b5e4aedb456974d4_9366/Zapatillas_Grand_Court_Alpha_Gris_JH7234_HM1.jpg",
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/ff4721e887054986b14a3f6302e06425_9366/Zapatillas_Grand_Court_Alpha_Gris_JH7234_HM3_hover.jpg",
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/2b1a27bf4e7e472abddfae2efca40536_9366/Zapatillas_Grand_Court_Alpha_Gris_JH7234_HM4.jpg"
+      "https://media.gamestop.com/i/gamestop/20006808-fb0f50ef?w=1024&h=1024&fmt=auto",
+      "https://assets.nintendo.com/image/upload/f_auto/q_auto/w_1280/store/software/switch2/70010000105915/89d6bdb9bb3dd1f27502173daa84ca821cc9477d99d45e5e420db649204e983d",
+      "https://assets.nintendo.com/image/upload/f_auto/q_auto/w_1280/store/software/switch2/70010000105915/00feb434632116bcc18650b8c001d59e67a600da0b2924d67323be41f2b1a26e"
     ]
   },
   {
-    "title": "Interfaz de audio Behringer U-Phoria UM2",
-    "description": "Interfaz de audio USB con preamplificadores de micrófono y entrada de instrumento para grabación de alta calidad.",
-    "url": "https://www.mercadolibre.cl/interfaz-de-audio-behringer-u-phoria-um2-negra/p/MLC21643134?pdp_filters=item_id%3AMLC2958851640#origin%3Dshare%26sid%3Dshare%26wid%3DMLC2958851640",
+    "title": "Dock GuliKit para Nintendo Switch 2",
+    "description": "Base portátil con salida HDMI 4K 60Hz, carga rápida PD de 100W y refrigeración mejorada. Compatible con Switch, Switch OLED y Switch 2.",
+    "url": "https://es.aliexpress.com/item/1005012522435403.html",
+    "video": "assets/videos/gulikit_dock.mp4",
+    "price": "$30.400 CLP con envío",
+    "shipping": "10 a 16 días",
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/Sd3445658228d49b5bad9143e95bdbea5y.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S3ddc2a151c1c499aa8b59ea941773c43b.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S2fa68c1a7f654e3a89e5f548b43e2c39r.jpg"
+    ]
+  },
+  {
+    "title": "Control NYXI Hyperion 3 Ultra para Switch 2",
+    "description": "Control inalámbrico con joysticks TMR, vibración HD, función mouse, NFC para amiibo y botones traseros. La opción con bolso incluye estuche de transporte.",
+    "url": "https://es.aliexpress.com/item/1005013104493292.html",
+    "video": "assets/videos/nyxi_hyperion3.mp4",
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/S2660f455745541eeb99b6aabec46eb42u.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S3c6b09ca31e948d384c7fd35519b51c8t.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/Sa38cd0858e7545a0ada8c8929a48b6d5n.jpg"
+    ]
+  },
+  {
+    "title": "Govee TV Backlight 3 con cámara dual (TV 55-65\")",
+    "description": "Luces LED RGBWIC para la parte trasera del televisor, con cámara de 4MP que sincroniza los colores con la pantalla. Control por app y voz, compatible con Matter y Alexa.",
+    "url": "https://www.amazon.com/dp/B0GQSTSRHY?th=1",
     "video": "",
+    "price": "US$124 con envío a Chile",
+    "shipping": "~2 semanas",
     "images": [
-      "https://cdnx.jumpseller.com/gorila-music/image/13974710/behringer-um2.png?1686762769",
-      "https://cdn.mediavalet.com/aunsw/musictribe/JNjiiC1DvUKZP0s-bxnmZA/6h24axgxlEeyQeAXro85qA/Original/Image_BE_0805-AAL_UM2_Rear_XL.png",
-      "https://cdn.mediavalet.com/aunsw/musictribe/RQiukNz1B0mACxj2DHBrGQ/YpvAFpBT50urYZpTpKF5BQ/Original/Image_BE_0805-AAL_UM2_Front_XL.png"
+      "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/2A40_1.5x_d07f7868-6127-4271-9185-bc7bec3f74cf.png?v=1778731036&width=800",
+      "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/Dreamview1250_1600_1.5x.png?width=800",
+      "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/1250_1600_1.5x_d4e09235-6e97-465d-aadd-f418c8f4aad8.png?width=800"
     ]
   },
   {
-    "title": "Interfaz de audio Focusrite Scarlett Solo roja 3.ª gen",
-    "description": "Interfaz de audio USB con preamplificador de micrófono y entrada de instrumento para grabación profesional. (Esta es mas cara que la um2 u.u)",
-    "url": "https://www.mercadolibre.cl/interfaz-de-audio-focusrite-scarlett-solo-roja-3-gen/p/MLC19770634?pdp_filters=item_id%3AMLC1069529407#origin%3Dshare%26sid%3Dshare%26wid%3DMLC1069529407",
+    "title": "Trails in the Sky 1st Chapter - Nintendo Switch",
+    "description": "Remake del JRPG clásico de Falcom que dio inicio a la saga Trails, con gráficos nuevos, voces en inglés y japonés, y combate por turnos o en tiempo real. Textos en español.",
+    "url": "https://www.todojuegos.cl/Productos/NSWI/Trails-in-the-Sky-1st-Chapter/",
     "video": "",
+    "price": "$59.900 CLP",
     "images": [
-      "https://cdn11.bigcommerce.com/s-7exlzlf13h/images/stencil/1280x1280/products/112/387/scarlett-solo-frontelevated-2400-2400__06599.1685480527.png?c=3",
-      "https://armonicos.cl/1883-thickbox_default/focusrite-scarlett-solo-3rd-gen.jpg"
+      "https://www.todojuegos.cl/Productos/_mediaProd/33057/2230a7c1-d080-4e49-9b34-d1132e989d19.jpg",
+      "https://www.todojuegos.cl/Productos/_mediaProd/33057/41d2c875-39fc-4e71-8082-dd6b6acf766b.jpg",
+      "https://www.todojuegos.cl/Productos/_mediaProd/33057/18ff3a10-4f03-4089-8b24-b84cad56c1e2.jpg"
     ]
   },
   {
-    "title": "Audífonos Behringer Bh770",
-    "description": "Audífonos profesionales con diseño cerrado para monitoreo de alta calidad en estudio y en vivo. Ideal para usar con la interfaz um2.",
-    "url": "https://www.mercadolibre.cl/audifonos-behringer-bh770-closed-back-para-estudio/p/MLC19717958?pdp_filters=item_id%3AMLC2895515774#origin%3Dshare%26sid%3Dshare%26wid%3DMLC2895515774",
+    "title": "Trails in the Sky 2nd Chapter - Nintendo Switch 2",
+    "description": "Continuación directa del 1st Chapter: nuevas técnicas de combate, más personajes jugables y minijuegos como pesca y póker. Al traspasar la partida del primer capítulo se obtienen objetos de bonificación. Textos en español.",
+    "url": "https://www.amazon.com/-/es/dp/B0GS878VHP?th=1",
     "video": "",
+    "price": "US$85 con envío a Chile",
+    "shipping": "~10 días",
     "images": [
-      "https://media.sweetwater.com/m/products/image/a600dedc05IKRmpuqIU73IThMS6Ea8HWdV4Gkroi.png?quality=82&height=750&ha=a600dedc0573ecca",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_676774-MLA99508068974_112025-F.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_948066-MLA79787610267_102024-F.webp"
-    ]
-  },
-  {
-    "title": "Behringer Hb-01 Pedal Wah-wah",
-    "description": "Pedal de efectos wah-wah para guitarra eléctrica, con control de tono y expresión para un sonido dinámico y versátil.",
-    "url": "https://www.mercadolibre.cl/behringer-hb-01-pedal-wah-wah-multifuncional-totalmente-nuev/p/MLC22305246?pdp_filters=item_id%3AMLC2658444460#origin%3Dshare%26sid%3Dshare%26wid%3DMLC2658444460",
-    "video": "",
-    "images": [
-      "https://armonicos.cl/7444-thickbox_default/behringer-hb01-hell-babe.jpg",
-      "https://therockstore.com.ar/wp-content/uploads/2021/10/1621710582734.png",
-      "https://m.media-amazon.com/images/S/aplus-media-library-service-media/478d6565-4bae-4cd9-a39e-7467f8de273f.__CR0,0,300,300_PT0_SX300_V1___.png"
-    ]
-  },
-  {
-    "title": "MOCHILA ROLL BAG - OLIVE GREEN",
-    "description": "Mochila roll bag de color verde oliva, ideal para oficina y uso diario.",
-    "url": "https://mennt.cl/collections/mochilas-oficina/products/mochila-the-roll-bag-verde",
-    "video": "",
-    "images": [
-      "https://mennt.cl/cdn/shop/files/MENNT_ROLL_BAG_VERDE_001.jpg?v=1751554295",
-      "https://mennt.cl/cdn/shop/files/MENNT_ROLL_BAG_VERDE_006_2048x.jpg?v=1752088481",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_900137-MLA87790150158_072025-F.webp"
-    ]
-  },
-  {
-    "title": "Estuche Hori para Nintendo Switch 2 ",
-    "description": "Estuche compacto y resistente para Nintendo Switch 2, ideal para proteger y transportar tu consola.",
-    "url": "https://www.paris.cl/estuche-compacto-hori-para-nintendo-switch-2-negro-MKKTW0G4K6.html?utm_source=google&utm_medium=organic&utm_campaign=organicshopping",
-    "video": "",
-    "images": [
-      "https://ss7.vzw.com/is/image/VerizonWireless/nsx-021u-iset?$acc-lg$",
-      "https://bestmart.cl/cdn/shop/files/estuche-compacto-hori-para-nintendo-switch-2-negro-7585388_2000x.jpg?v=1758549787"
-    ]
-  },
-  {
-    "title": "Zapatillas Grand Court Alpha",
-    "description": "Zapatillas clásicas de estilo retro con diseño elegante y cómodo para uso diario. Calzo US 9.",
-    "url": "https://www.adidas.cl/zapatillas-grand-court-alpha/JR0543.html?forceSelSize=US+9",
-    "video": "assets/videos/zapatillas2.webm",
-    "images": [
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/19e7faa0d30d40d5b888f469befc9670_9366/Zapatillas_Grand_Court_Alpha_Negro_JR0543_HM1.jpg",
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/5470c6f5b6ed481893488ca7335c108d_9366/Zapatillas_Grand_Court_Alpha_Negro_JR0543_HM3_hover.jpg",
-      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/f785befe2f464496beff6a9baac0d878_9366/Zapatillas_Grand_Court_Alpha_Negro_JR0543_HM4.jpg"
-    ]
-  },
-  {
-    "title": "Cinturón Layton De Cuero Café Tommy Hilfiger",
-    "description": "Cinturón de cuero café de la marca Tommy Hilfiger, estilo Layton.",
-    "url": "https://articulo.mercadolibre.cl/MLC-1717445869-cinturon-layton-de-cuero-cafe-tommy-hilfiger-_JM?attributes=FABRIC_DESIGN%3ATGlzbyBjb24gbG9nbyBkZSBsYSBtYXJjYQ%3D%3D%2CTama%C3%B1o_vpp%3AOTU%3D%2CCOLOR_SECONDARY_COLOR%3AQ2Fmw6k%3D%2CSIZE%3AOTU%3D#origin%3Dshare%26sid%3Dshare",
-    "video": "",
-    "images": [
-      "https://http2.mlstatic.com/D_NQ_NP_2X_812975-MLC94703689275_102025-F-cinturon-layton-de-cuero-cafe-tommy-hilfiger.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_864591-MLC94703689271_102025-F-cinturon-layton-de-cuero-cafe-tommy-hilfiger.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_2X_653501-MLC94703689273_102025-F-cinturon-layton-de-cuero-cafe-tommy-hilfiger.webp"
+      "https://m.media-amazon.com/images/I/51ULLPI24BL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/51MDu3XvxuL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/516PlNr31gL._AC_SL1000_.jpg"
     ]
   }
 ]

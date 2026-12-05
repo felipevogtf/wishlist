@@ -7,11 +7,21 @@ body {
     background-color: var(--background);
 }
 
+body {
+    // Espacio para que el mini reproductor no tape el final de la página
+    padding-block-end: 96px;
+}
+
 section {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 10px;
+    padding: 10px 16px;
     box-sizing: border-box;
+}
+
+:where(a:any-link, button, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }
 
 .christmas-text {

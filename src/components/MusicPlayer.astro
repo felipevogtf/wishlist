@@ -1,0 +1,138 @@
+---
+import { getBaseUrl } from "@utils/baseUrl";
+---
+
+<div class="music-player" data-state="paused">
+    <!-- preload="none": el mp3 solo se descarga si la persona aprieta play -->
+    <audio id="bg-audio" src={`${getBaseUrl()}assets/audios/background.mp3`} preload="none" loop></audio>
+
+    <button id="music-toggle" type="button" aria-label="Reproducir música">
+        <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+        </svg>
+    </button>
+
+    <span class="label" aria-hidden="true">
+        <span class="bars"><i></i><i></i><i></i></span>
+        Música
+    </span>
+</div>
+
+<script>
+    const player = document.querySelector<HTMLDivElement>(".music-player")!;
+    const audio = document.getElementById("bg-audio") as HTMLAudioElement;
+    const button = document.getElementById("music-toggle") as HTMLButtonElement;
+
+    audio.volume = 0.5;
+
+    const sync = () => {
+        const playing = !audio.paused;
+        player.dataset.state = playing ? "playing" : "paused";
+        button.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+    };
+
+    button.addEventListener("click", () => {
+        if (audio.paused) {
+            audio.play().catch(sync);
+        } else {
+            audio.pause();
+        }
+    });
+
+    audio.addEventListener("play", sync);
+    audio.addEventListener("pause", sync);
+</script>
+
+<style lang="scss">
+    .music-player {
+        position: fixed;
+        z-index: 1001;
+        inset-inline-start: 16px;
+        inset-block-end: calc(16px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 14px 4px 4px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.9);
+        color: var(--background);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+        backdrop-filter: blur(6px);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    button {
+        display: grid;
+        place-items: center;
+        min-inline-size: 40px;
+        min-block-size: 40px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: var(--background);
+        color: white;
+        cursor: pointer;
+        transition: scale 0.2s ease;
+
+        @media (hover: hover) {
+            &:hover {
+                scale: 1.08;
+            }
+        }
+    }
+
+    .icon {
+        inline-size: 20px;
+        block-size: 20px;
+        fill: currentColor;
+    }
+
+    [data-state="paused"] .icon--pause,
+    [data-state="playing"] .icon--play {
+        display: none;
+    }
+
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        block-size: 12px;
+
+        i {
+            inline-size: 3px;
+            block-size: 4px;
+            border-radius: 1px;
+            background: currentColor;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-state="playing"] .bars i {
+            animation: bounce 0.9s ease-in-out infinite alternate;
+
+            &:nth-child(2) {
+                animation-delay: -0.3s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: -0.6s;
+            }
+        }
+    }
+
+    @keyframes bounce {
+        to {
+            block-size: 12px;
+        }
+    }
+</style>

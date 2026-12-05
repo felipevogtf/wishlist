@@ -1,10 +1,14 @@
 ---
 import products from "@data/products.json";
 import type { Product } from "@models/product.model";
+import { getStoreName } from "@utils/store";
+import Lightbox from "@components/Lightbox.astro";
 
 function getProducts(): Product[] {
     return products;
 }
+
+const list = getProducts();
 ---
 
 <section>
@@ -12,81 +16,135 @@ function getProducts(): Product[] {
 
     <div class="products-container">
         {
-            getProducts().map((product) => (
-                <article class="product-container">
-                    <h3 class="christmas-text">{product.title}</h3>
+            list.map((product, i) => {
+                const store = getStoreName(product.url, product.store);
 
-                    <div class="product-content">
-                        {product.video ? (
-                            <video
-                                src={product.video}
-                                muted
-                                loop
-                                class="product-video"
-                                preload="none"
-                                data-autoplay="true"
-                            />
-                        ) : (
-                            <img
-                                src={product.images[0]}
-                                alt={product.title}
-                                class="product-video"
-                                loading="lazy"
-                            />
-                        )}
+                return (
+                    <article class="gift">
+                        <div class="gift__card">
+                            <span class="gift__bow" aria-hidden="true">🎀</span>
 
-                        <div class="product-info">
-                            <p>{product.description}</p>
+                            <span class="gift__tag">
+                                Regalo {i + 1} de {list.length}
+                            </span>
+
+                            <h3 class="gift__title christmas-text">{product.title}</h3>
+
+                            <ul class="gift__meta" aria-label="Datos de compra">
+                                {product.price && (
+                                    <li class="chip chip--price">
+                                        <span aria-hidden="true">💰</span> Aprox. {product.price}
+                                    </li>
+                                )}
+                                <li class="chip">
+                                    <span aria-hidden="true">🛒</span> {store}
+                                </li>
+                                {product.shipping && (
+                                    <li class="chip">
+                                        <span aria-hidden="true">🚚</span> Envío: {product.shipping}
+                                    </li>
+                                )}
+                            </ul>
+
+                            <div class="gift__visual">
+                            <div class="gift__media">
+                                {product.video ? (
+                                    <video
+                                        src={product.video}
+                                        poster={product.images[0]}
+                                        width="1280"
+                                        height="720"
+                                        muted
+                                        loop
+                                        playsinline
+                                        preload="none"
+                                        loading="lazy"
+                                        class="gift__video"
+                                        data-autoplay
+                                    />
+                                ) : (
+                                    <img
+                                        src={product.images[0]}
+                                        alt={product.title}
+                                        width="1280"
+                                        height="720"
+                                        class="gift__image"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                )}
+                            </div>
+
+                            <div
+                                class="gift__thumbs"
+                                role="group"
+                                aria-label={`Fotos de ${product.title}`}
+                            >
+                                {product.images.map((image, index) => (
+                                    <button
+                                        type="button"
+                                        class="gift__thumb"
+                                        data-lightbox-index={index}
+                                        aria-label={`Ver foto ${index + 1} de ${product.images.length} en grande`}
+                                        aria-haspopup="dialog"
+                                    >
+                                        <img src={image} alt="" loading="lazy" decoding="async" />
+                                    </button>
+                                ))}
+                            </div>
+                            </div>
+
+                            <p class="gift__desc">{product.description}</p>
+
                             <a
+                                class="gift__cta"
                                 href={product.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Ver producto
+                                Ver en {store} <span aria-hidden="true">→</span>
                             </a>
                         </div>
-                    </div>
-
-                    <div class="product-images">
-                        {product.images.map((image) => (
-                            <div class="product-image">
-                                <img
-                                    src={image}
-                                    alt={product.title}
-                                    loading="lazy"
-                                />
-                            </div>
-                        ))}
-                    </div>
-                </article>
-            ))
+                    </article>
+                );
+            })
         }
     </div>
+
+    <Lightbox />
 </section>
 
 <script>
-    // Intersection Observer para lazy loading de videos
-    const videos = document.querySelectorAll("video[data-autoplay]");
+    const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    // Con movimiento reducido no hay autoplay: se muestran los controles nativos
+    const syncReducedMotion = () => {
+        for (const video of videos) {
+            video.controls = reducedMotion.matches;
+            if (reducedMotion.matches) video.pause();
+        }
+    };
+    syncReducedMotion();
+    reducedMotion.addEventListener("change", syncReducedMotion);
+
+    // Reproduce solo los videos visibles y pausa el resto (ahorra datos y batería)
     const observer = new IntersectionObserver(
         (entries) => {
-            entries.forEach((entry) => {
+            for (const entry of entries) {
                 const video = entry.target as HTMLVideoElement;
 
-                if (entry.isIntersecting) {
-                    if (video.paused) {
-                        video.play();
-                    }
-                } else {
-                    if (!video.paused) {
-                        video.pause();
-                    }
+                if (entry.isIntersecting && !reducedMotion.matches) {
+                    video.play().catch(() => {
+                        // Si el navegador bloquea el autoplay, se habilitan los controles
+                        video.controls = true;
+                    });
+                } else if (!video.paused) {
+                    video.pause();
                 }
-            });
+            }
         },
-        {
-            threshold: 0.5,
-        }
+        { threshold: 0.5 }
     );
 
     videos.forEach((video) => observer.observe(video));
@@ -95,121 +153,256 @@ function getProducts(): Product[] {
 <style lang="scss">
     h2 {
         text-align: center;
-        font-size: clamp(2rem, 8vw, 6rem);
-        margin: 100px 0;
+        font-size: clamp(2.5rem, 1rem + 6vw, 6rem);
+        margin-block: clamp(48px, 10vw, 100px);
     }
 
     .products-container {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 100px;
+        gap: clamp(48px, 8vw, 80px);
     }
 
-    .product-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        width: 100%;
-
-        h3 {
-            font-size: clamp(1.5rem, 6vw, 4rem);
-            margin: 10px 0;
-        }
+    // El artículo es el contenedor: la tarjeta cambia a dos columnas según
+    // su propio ancho, no el de la ventana.
+    .gift {
+        container-type: inline-size;
     }
 
-    .product-content {
+    .gift__card {
+        --card-pad: clamp(16px, 3vw, 32px);
+        --ribbon: 14px;
+
         position: relative;
-        width: 100%;
-        height: fit-content;
-        border-radius: 24px;
-        box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
-        box-sizing: border-box;
+        display: grid;
+        gap: 18px;
+        padding: calc(var(--card-pad) + var(--ribbon)) var(--card-pad) var(--card-pad);
+        border-radius: 28px;
+        background: var(--cream);
+        color: var(--ink);
+        box-shadow:
+            0 30px 60px -20px rgb(0 0 0 / 0.45),
+            0 0 0 6px rgb(255 255 255 / 0.12);
         overflow: hidden;
-        display: flex;
 
-        &:hover .product-info {
-            opacity: 1;
+        // Cinta dorada superior
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline: 0;
+            inset-block-start: 0;
+            block-size: var(--ribbon);
+            background: linear-gradient(
+                180deg,
+                #b8932a,
+                var(--primary) 35%,
+                #f0d77a 55%,
+                var(--primary) 75%,
+                #b8932a
+            );
+        }
+
+        // Sobre la tarjeta crema, el foco dorado global casi no se ve
+        :focus-visible {
+            outline-color: var(--red-deep);
         }
     }
 
-    .product-video {
-        width: 100%;
-        height: auto;
-        max-height: 800px;
-        object-fit: contain;
+    .gift__bow {
+        position: absolute;
+        inset-block-start: -6px;
+        inset-inline-end: 22px;
+        font-size: 2.6rem;
+        line-height: 1;
+        rotate: 12deg;
+        filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
+        pointer-events: none;
+    }
+
+    .gift__tag {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px 6px 12px;
+        border-radius: 6px 999px 999px 6px;
+        background: var(--background);
+        color: white;
+        font-family: "Mountains of Christmas", system-ui;
+        font-weight: 700;
+        font-size: 1.15rem;
+        box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+
+        // Agujero de la etiqueta
+        &::before {
+            content: "";
+            inline-size: 8px;
+            block-size: 8px;
+            border-radius: 50%;
+            background: var(--cream);
+            box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.15);
+        }
+    }
+
+    .gift__title {
+        margin: 0;
+        font-size: clamp(1.9rem, 1.2rem + 3vw, 3.2rem);
+        line-height: 1.05;
+        color: var(--red-deep);
+        text-shadow: none;
+        text-wrap: balance;
+    }
+
+    .gift__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: white;
+        border: 1.5px solid #ecdcd6;
+        font-size: 0.9rem;
+        font-weight: 600;
+
+        &--price {
+            background: #fbf1d3;
+            border-color: #e8cf86;
+        }
+    }
+
+    // En celular el grupo no genera caja: sus hijos se ordenan dentro de la tarjeta
+    .gift__visual {
+        display: contents;
+    }
+
+    .gift__tag { order: 1; }
+    .gift__title { order: 2; }
+    .gift__meta { order: 3; }
+    .gift__media { order: 4; }
+    .gift__desc { order: 5; }
+    .gift__thumbs { order: 6; }
+    .gift__cta { order: 7; }
+
+    .gift__media {
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px -10px rgb(0 0 0 / 0.4);
+    }
+
+    .gift__video,
+    .gift__image {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .gift__video {
+        object-fit: cover;
         background: black;
     }
 
-    .product-info {
-        position: absolute;
-        box-sizing: border-box;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.7);
-        backdrop-filter: blur(8px);
-        color: white;
-        padding: 30px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-        text-align: center;
+    // Las fotos de tienda suelen tener fondo blanco: se muestran completas
+    .gift__image {
+        object-fit: contain;
+        background: white;
+    }
 
-        p {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            line-height: 1.6;
-            margin: 0;
-            max-width: 600px;
+    .gift__desc {
+        margin: 0;
+        font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+        line-height: 1.6;
+        color: var(--muted);
+        text-wrap: pretty;
+    }
+
+    .gift__thumbs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(30%, 120px), 1fr));
+        gap: 10px;
+    }
+
+    .gift__thumb {
+        aspect-ratio: 1;
+        padding: 6px;
+        border: 1.5px solid #ecdcd6;
+        border-radius: 14px;
+        background: white;
+        cursor: zoom-in;
+        overflow: hidden;
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
+            transition: scale 0.3s ease;
         }
 
-        a {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: white;
-            color: black;
-            padding: 12px 32px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-            &:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            &:hover img {
+                scale: 1.06;
             }
         }
     }
 
-    .product-images {
-        display: flex;
-        gap: 10px;
-        flex-direction: row;
-        width: 100%;
-        overflow: hidden;
+    .gift__cta {
+        display: block;
+        padding: 14px 24px;
+        border-radius: 14px;
+        background: var(--background);
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.05rem;
+        box-shadow: 0 6px 16px -6px rgb(196 30 58 / 0.7);
+        transition:
+            translate 0.2s ease,
+            box-shadow 0.2s ease;
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            &:hover {
+                translate: 0 -2px;
+                box-shadow: 0 10px 20px -8px rgb(196 30 58 / 0.8);
+            }
+        }
     }
 
-    .product-image {
-        flex: 1;
-        background-color: black;
-        display: flex;
-        overflow: hidden;
-        border-radius: 24px;
-        box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
-        padding: 10px;
-        max-height: 200px;
-
-        img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
+    // Tarjeta ancha: video y fotos a la izquierda, información a la derecha
+    @container (min-width: 860px) {
+        .gift__card {
+            grid-template-columns: 1.4fr 1fr;
+            grid-template-rows: auto auto auto 1fr auto;
+            grid-template-areas:
+                "visual tag"
+                "visual title"
+                "visual meta"
+                "visual desc"
+                "visual cta";
+            column-gap: 36px;
+            align-items: start;
         }
+
+        // Video y miniaturas van juntos en la columna izquierda,
+        // sin importar cuánto mida el título a la derecha
+        .gift__visual {
+            grid-area: visual;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+
+        .gift__tag { grid-area: tag; }
+        .gift__title { grid-area: title; }
+        .gift__meta { grid-area: meta; }
+        .gift__desc { grid-area: desc; }
+        .gift__cta { grid-area: cta; align-self: end; }
     }
 </style>

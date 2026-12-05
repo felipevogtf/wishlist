@@ -1,11 +1,38 @@
-<div class="texture_container"></div>
+---
+import { getImage } from "astro:assets";
+import texture from "@assets/texture.png";
+
+// La textura original es enorme (4961x3543) y se muestra al 20% de opacidad:
+// se genera una versión reducida en AVIF, con JPEG como respaldo.
+const height = 1200;
+const [avif, jpeg] = await Promise.all(
+    (["avif", "jpeg"] as const).map((format) =>
+        getImage({ src: texture, format, height, quality: 60 })
+    )
+);
+---
+
+<div
+    class="texture_container"
+    style={`--texture-avif: url("${avif.src}"); --texture-jpeg: url("${jpeg.src}");`}
+>
+</div>
 
 <style lang="scss">
     .texture_container {
         z-index: -2;
         width: 100%;
         height: 100%;
-        background-image: url("/assets/texture.png");
+        background-image: var(--texture-jpeg);
+
+        // Con var() el navegador no descarta la regla al parsear, así que el
+        // respaldo JPEG solo funciona si image-set() va detrás de @supports.
+        @supports (background-image: image-set(url("x.avif") type("image/avif"))) {
+            background-image: image-set(
+                var(--texture-avif) type("image/avif"),
+                var(--texture-jpeg) type("image/jpeg")
+            );
+        }
         background-repeat: repeat-x;
         background-size: auto 100%;
         background-position: top left;

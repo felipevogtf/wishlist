@@ -1,74 +1,71 @@
-<div class="snow"></div>
+<div class="snow" aria-hidden="true">
+    <i class="layer layer--far"></i>
+    <i class="layer layer--mid"></i>
+    <i class="layer layer--near"></i>
+</div>
 
 <style lang="scss">
+    // Cada capa es un patrón de copos que se repite y se desplaza con `translate`,
+    // que el navegador resuelve en la GPU sin repintar. Animar background-position
+    // repintaba toda la pantalla en cada cuadro y retrasaba el pintado de las fotos.
     .snow {
         position: fixed;
-        top: -200px;
-        left: -200px;
-        width: calc(100% + 400px);
-        height: calc(100% + 400px);
-        pointer-events: none;
+        inset: 0;
         z-index: 1000;
         overflow: hidden;
-        background-image: radial-gradient(circle, white 1px, transparent 1px),
-            radial-gradient(circle, white 1px, transparent 1px),
-            radial-gradient(circle, white 2px, transparent 2px);
-        background-size:
-            200px 200px,
-            300px 250px,
-            150px 180px;
-        background-position:
-            0 -200px,
-            100px -200px,
-            50px -100px;
-        animation:
-            snowfall1 15s linear infinite,
-            snowfall2 20s linear infinite,
-            snowfall3 12s linear infinite;
+        pointer-events: none;
     }
 
-    @keyframes snowfall1 {
-        from {
-            background-position:
-                0 -200px,
-                100px -200px,
-                50px -100px;
-        }
-        to {
-            background-position:
-                300px 200px,
-                400px 200px,
-                250px 200px;
+    .layer {
+        // --w/--h: tamaño del patrón. --dx/--dy: cuánto avanza por ciclo
+        // (múltiplos del patrón, para que el ciclo empalme sin saltos).
+        position: absolute;
+        inset-block-start: calc(var(--dy) * -1);
+        inset-inline-start: calc(var(--dx) * -1);
+        inline-size: calc(100% + var(--dx));
+        block-size: calc(100% + var(--dy));
+        background-image: radial-gradient(circle, white var(--r), transparent var(--r));
+        background-size: var(--w) var(--h);
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: fall var(--t) linear infinite;
+            will-change: translate;
         }
     }
 
-    @keyframes snowfall2 {
-        from {
-            background-position:
-                50px -250px,
-                150px -200px,
-                25px -150px;
-        }
-        to {
-            background-position:
-                350px 250px,
-                450px 250px,
-                200px 250px;
-        }
+    .layer--far {
+        --w: 200px;
+        --h: 200px;
+        --r: 1px;
+        --dx: 200px;
+        --dy: 400px;
+        --t: 20s;
+        opacity: 0.7;
     }
 
-    @keyframes snowfall3 {
-        from {
-            background-position:
-                100px -180px,
-                200px -180px,
-                75px -180px;
-        }
+    .layer--mid {
+        --w: 300px;
+        --h: 250px;
+        --r: 1px;
+        --dx: 300px;
+        --dy: 500px;
+        --t: 16s;
+        background-position: 100px 50px;
+    }
+
+    .layer--near {
+        --w: 150px;
+        --h: 180px;
+        --r: 2px;
+        --dx: 150px;
+        --dy: 360px;
+        --t: 12s;
+        background-position: 50px 80px;
+    }
+
+    @keyframes fall {
         to {
-            background-position:
-                400px 180px,
-                500px 180px,
-                325px 180px;
+            translate: var(--dx) var(--dy);
         }
     }
 </style>
