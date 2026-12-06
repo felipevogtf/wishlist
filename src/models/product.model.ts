@@ -9,6 +9,18 @@ export interface ProductLink {
   store?: string;
 }
 
+/** Producto relacionado que se puede regalar junto con el principal. */
+export interface ProductComplement {
+  title: string;
+  url: string;
+  /** Precio tal como se quiere mostrar. Ej: "$49.900 CLP" */
+  price?: string;
+  /** Foto pequeña del complemento. */
+  image?: string;
+  /** Nombre de la tienda. Si se omite, se deduce del dominio de `url`. */
+  store?: string;
+}
+
 export interface Product {
   title: string;
   description: string;
@@ -23,4 +35,6 @@ export interface Product {
   store?: string;
   /** Tiendas alternativas, además del link principal. */
   links?: ProductLink[];
+  /** Productos relacionados (otros juegos de la saga, accesorios, etc.). */
+  complements?: ProductComplement[];
 }

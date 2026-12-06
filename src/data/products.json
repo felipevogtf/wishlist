@@ -1,18 +1,5 @@
 [
   {
-    "title": "SanDisk microSD Express 512GB para Nintendo Switch 2",
-    "description": "Tarjeta microSD Express de 512GB para ampliar el almacenamiento de la Switch 2, con velocidades de lectura de hasta 880 MB/s y escritura de hasta 650 MB/s.",
-    "url": "https://www.amazon.com/-/es/dp/B0DTQ35NH6?th=1",
-    "video": "",
-    "price": "US$155 con envío a Chile",
-    "shipping": "~2 semanas",
-    "images": [
-      "https://m.media-amazon.com/images/I/715+gEiTloL._AC_SL1000_.jpg",
-      "https://m.media-amazon.com/images/I/71GCVJ55-8L._AC_SL1000_.jpg",
-      "https://m.media-amazon.com/images/I/71MEUpWr09L._AC_SL1000_.jpg"
-    ]
-  },
-  {
     "title": "Yakuza 0 Director's Cut - Nintendo Switch 2",
     "description": "Drama criminal en el Japón de 1988 con Kazuma Kiryu y Goro Majima. La versión Director's Cut suma escenas inéditas y el modo online Red Light Raid. Subtítulos en español.",
     "url": "https://www.weplay.cl/yakuza-0-director-s-cut-switch-2.html",
@@ -22,6 +9,26 @@
       "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703910.jpeg",
       "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703914.jpeg",
       "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703913.jpeg"
+    ],
+    "complements": [
+      {
+        "title": "Yakuza Kiwami 1",
+        "url": "https://www.todojuegos.cl/Productos/NS2/Yakuza-Kiwami-1/",
+        "price": "$49.900 CLP",
+        "image": "https://www.todojuegos.cl/Productos/_mediaProd/33229/be7e8949-b84f-4fc4-82f8-ce3cda79e354.jpg"
+      },
+      {
+        "title": "Yakuza Kiwami 2",
+        "url": "https://www.todojuegos.cl/Productos/NS2/Yakuza-Kiwami-2/",
+        "price": "$49.900 CLP",
+        "image": "https://www.todojuegos.cl/Productos/_mediaProd/33228/4b9a3922-fdc1-4e94-bc77-9b32287176ab.jpg"
+      },
+      {
+        "title": "Yakuza Kiwami 3 & Dark Ties",
+        "url": "https://www.todojuegos.cl/Productos/NS2/Yakuza-Kiwami-3---Dark-Ties/",
+        "price": "$54.900 CLP",
+        "image": "https://www.todojuegos.cl/Productos/_mediaProd/33426/9d02b28b-6e82-4877-a147-2a31dde874de.jpg"
+      }
     ]
   },
   {
@@ -44,6 +51,19 @@
     ]
   },
   {
+    "title": "SanDisk microSD Express 512GB para Nintendo Switch 2",
+    "description": "Tarjeta microSD Express de 512GB para ampliar el almacenamiento de la Switch 2, con velocidades de lectura de hasta 880 MB/s y escritura de hasta 650 MB/s.",
+    "url": "https://www.amazon.com/-/es/dp/B0DTQ35NH6?th=1",
+    "video": "",
+    "price": "US$155 con envío a Chile",
+    "shipping": "~2 semanas",
+    "images": [
+      "https://m.media-amazon.com/images/I/715+gEiTloL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/71GCVJ55-8L._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/71MEUpWr09L._AC_SL1000_.jpg"
+    ]
+  },
+  {
     "title": "Dock GuliKit para Nintendo Switch 2",
     "description": "Base portátil con salida HDMI 4K 60Hz, carga rápida PD de 100W y refrigeración mejorada. Compatible con Switch, Switch OLED y Switch 2.",
     "url": "https://es.aliexpress.com/item/1005012522435403.html",
@@ -54,6 +74,17 @@
       "https://ae-pic-a1.aliexpress-media.com/kf/Sd3445658228d49b5bad9143e95bdbea5y.jpg",
       "https://ae-pic-a1.aliexpress-media.com/kf/S3ddc2a151c1c499aa8b59ea941773c43b.jpg",
       "https://ae-pic-a1.aliexpress-media.com/kf/S2fa68c1a7f654e3a89e5f548b43e2c39r.jpg"
+    ]
+  },
+  {
+    "title": "Controlador de streaming AJAZZ AKP03",
+    "description": "Panel tipo stream deck con 6 teclas con pantalla LCD personalizables, perillas metálicas para controlar el volumen y botones extra. Sirve para atajos, macros y efectos de sonido (soundboard). Compatible con PC y Mac.",
+    "url": "https://www.amazon.com/-/es/dp/B0FSQV566D?th=1",
+    "video": "",
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/See5f2e32b0b543cda63bcb307aef9438A.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S1882432ef108425ca282d24ab93ee4a3r.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S31886f8f69c5482c8b6aa11198d0ab6f6.jpg"
     ]
   },
   {

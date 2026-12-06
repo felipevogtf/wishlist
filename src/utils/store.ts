@@ -10,6 +10,7 @@ const KNOWN_STORES: Record<string, string> = {
   nintendo: "Nintendo",
   govee: "Govee",
   todojuegos: "Todojuegos",
+  weplay: "Weplay",
 };
 
 /** Devuelve el nombre legible de la tienda a partir del link del producto. */
