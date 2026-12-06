@@ -13,12 +13,30 @@
     ]
   },
   {
+    "title": "Yakuza 0 Director's Cut - Nintendo Switch 2",
+    "description": "Drama criminal en el Japón de 1988 con Kazuma Kiryu y Goro Majima. La versión Director's Cut suma escenas inéditas y el modo online Red Light Raid. Subtítulos en español.",
+    "url": "https://www.weplay.cl/yakuza-0-director-s-cut-switch-2.html",
+    "video": "",
+    "price": "$39.990 CLP",
+    "images": [
+      "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703910.jpeg",
+      "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703914.jpeg",
+      "https://www.weplay.cl/pub/media/catalog/product/cache/3f1b140c3c9f36fbf6b01dffb521c246/0/1/0100867703913.jpeg"
+    ]
+  },
+  {
     "title": "Metaphor: ReFantazio SteelBook Edition Nintendo Switch 2",
     "description": "RPG de fantasía de los creadores de Persona. Edición con caja metálica SteelBook; el juego físico es una game-key card que requiere descarga.",
     "url": "https://www.amazon.com/-/es/dp/B0HHGDQ83K?th=1",
     "video": "assets/videos/metaphor.webm",
     "price": "US$68 con envío a Chile",
     "shipping": "~10 días",
+    "links": [
+      {
+        "url": "https://www.todojuegos.cl/Productos/NS2/Metaphor--ReFantazio-SteelBook-Edition/",
+        "price": "$59.900 CLP"
+      }
+    ],
     "images": [
       "https://media.gamestop.com/i/gamestop/20006808-fb0f50ef?w=1024&h=1024&fmt=auto",
       "https://assets.nintendo.com/image/upload/f_auto/q_auto/w_1280/store/software/switch2/70010000105915/89d6bdb9bb3dd1f27502173daa84ca821cc9477d99d45e5e420db649204e983d",
@@ -60,31 +78,6 @@
       "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/2A40_1.5x_d07f7868-6127-4271-9185-bc7bec3f74cf.png?v=1778731036&width=800",
       "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/Dreamview1250_1600_1.5x.png?width=800",
       "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/1250_1600_1.5x_d4e09235-6e97-465d-aadd-f418c8f4aad8.png?width=800"
-    ]
-  },
-  {
-    "title": "Trails in the Sky 1st Chapter - Nintendo Switch",
-    "description": "Remake del JRPG clásico de Falcom que dio inicio a la saga Trails, con gráficos nuevos, voces en inglés y japonés, y combate por turnos o en tiempo real. Textos en español.",
-    "url": "https://www.todojuegos.cl/Productos/NSWI/Trails-in-the-Sky-1st-Chapter/",
-    "video": "",
-    "price": "$59.900 CLP",
-    "images": [
-      "https://www.todojuegos.cl/Productos/_mediaProd/33057/2230a7c1-d080-4e49-9b34-d1132e989d19.jpg",
-      "https://www.todojuegos.cl/Productos/_mediaProd/33057/41d2c875-39fc-4e71-8082-dd6b6acf766b.jpg",
-      "https://www.todojuegos.cl/Productos/_mediaProd/33057/18ff3a10-4f03-4089-8b24-b84cad56c1e2.jpg"
-    ]
-  },
-  {
-    "title": "Trails in the Sky 2nd Chapter - Nintendo Switch 2",
-    "description": "Continuación directa del 1st Chapter: nuevas técnicas de combate, más personajes jugables y minijuegos como pesca y póker. Al traspasar la partida del primer capítulo se obtienen objetos de bonificación. Textos en español.",
-    "url": "https://www.amazon.com/-/es/dp/B0GS878VHP?th=1",
-    "video": "",
-    "price": "US$85 con envío a Chile",
-    "shipping": "~10 días",
-    "images": [
-      "https://m.media-amazon.com/images/I/51ULLPI24BL._AC_SL1000_.jpg",
-      "https://m.media-amazon.com/images/I/51MDu3XvxuL._AC_SL1000_.jpg",
-      "https://m.media-amazon.com/images/I/516PlNr31gL._AC_SL1000_.jpg"
     ]
   }
 ]

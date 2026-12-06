@@ -1,3 +1,14 @@
+/** Otra tienda donde también se puede comprar el producto. */
+export interface ProductLink {
+  url: string;
+  /** Precio en esa tienda, tal como se quiere mostrar. Ej: "$59.900 CLP" */
+  price?: string;
+  /** Tiempo estimado de envío desde esa tienda. */
+  shipping?: string;
+  /** Nombre de la tienda. Si se omite, se deduce del dominio de `url`. */
+  store?: string;
+}
+
 export interface Product {
   title: string;
   description: string;
@@ -10,4 +21,6 @@ export interface Product {
   shipping?: string;
   /** Nombre de la tienda. Si se omite, se deduce del dominio de `url`. */
   store?: string;
+  /** Tiendas alternativas, además del link principal. */
+  links?: ProductLink[];
 }

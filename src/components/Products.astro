@@ -96,14 +96,46 @@ const list = getProducts();
 
                             <p class="gift__desc">{product.description}</p>
 
-                            <a
-                                class="gift__cta"
-                                href={product.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Ver en {store} <span aria-hidden="true">→</span>
-                            </a>
+                            <div class="gift__actions">
+                                <a
+                                    class="gift__cta"
+                                    href={product.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Ver en {store} <span aria-hidden="true">→</span>
+                                </a>
+
+                                {product.links?.length ? (
+                                    <div class="gift__alt">
+                                        <p class="gift__alt-title">También disponible en</p>
+                                        <ul class="gift__alt-list">
+                                            {product.links.map((link) => (
+                                                <li>
+                                                    <a
+                                                        class="gift__alt-link"
+                                                        href={link.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        <span class="gift__alt-store">
+                                                            {getStoreName(link.url, link.store)}
+                                                        </span>
+                                                        {(link.price || link.shipping) && (
+                                                            <span class="gift__alt-info">
+                                                                {[link.price, link.shipping && `Envío: ${link.shipping}`]
+                                                                    .filter(Boolean)
+                                                                    .join(" · ")}
+                                                            </span>
+                                                        )}
+                                                        <span class="gift__alt-arrow" aria-hidden="true">→</span>
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ) : null}
+                            </div>
                         </div>
                     </article>
                 );
@@ -287,7 +319,7 @@ const list = getProducts();
     .gift__media { order: 4; }
     .gift__desc { order: 5; }
     .gift__thumbs { order: 6; }
-    .gift__cta { order: 7; }
+    .gift__actions { order: 7; }
 
     .gift__media {
         overflow: hidden;
@@ -375,6 +407,61 @@ const list = getProducts();
         }
     }
 
+    .gift__actions {
+        display: grid;
+        gap: 14px;
+    }
+
+    .gift__alt-title {
+        margin: 0 0 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+    }
+
+    .gift__alt-list {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .gift__alt-link {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 10px;
+        padding: 12px 16px;
+        border: 2px solid var(--background);
+        border-radius: 14px;
+        background: white;
+        color: var(--background);
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+
+        @media (hover: hover) {
+            &:hover {
+                background: #fdf0f2;
+            }
+        }
+    }
+
+    .gift__alt-store {
+        font-weight: 700;
+    }
+
+    .gift__alt-info {
+        color: var(--ink);
+        font-size: 0.95rem;
+    }
+
+    .gift__alt-arrow {
+        margin-inline-start: auto;
+    }
+
     // Tarjeta ancha: video y fotos a la izquierda, información a la derecha
     @container (min-width: 860px) {
         .gift__card {
@@ -403,6 +490,6 @@ const list = getProducts();
         .gift__title { grid-area: title; }
         .gift__meta { grid-area: meta; }
         .gift__desc { grid-area: desc; }
-        .gift__cta { grid-area: cta; align-self: end; }
+        .gift__actions { grid-area: cta; align-self: end; }
     }
 </style>

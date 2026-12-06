@@ -1,0 +1,204 @@
+---
+// Fechas fijas: mes (1-12) y día. El año se calcula en el navegador,
+// así el contador pasa solo al año siguiente cuando la fecha ya pasó.
+const events = [
+    { id: "navidad", emoji: "🎄", title: "Navidad", month: 12, day: 25, today: "¡Hoy es Navidad!" },
+    { id: "cumple", emoji: "🎂", title: "Mi cumpleaños", month: 12, day: 26, today: "¡Hoy es mi cumpleaños!" },
+];
+
+const units = [
+    { key: "days", label: "días" },
+    { key: "hours", label: "horas" },
+    { key: "minutes", label: "min" },
+    { key: "seconds", label: "seg" },
+];
+---
+
+<section class="countdown" aria-label="Cuenta regresiva">
+    {
+        events.map((event) => (
+            <div
+                class="countdown__row"
+                data-countdown
+                data-month={event.month}
+                data-day={event.day}
+                data-today={event.today}
+            >
+                <div class="countdown__heading">
+                    <span class="countdown__emoji" aria-hidden="true">{event.emoji}</span>
+                    <div>
+                        <h2 class="countdown__title christmas-text">{event.title}</h2>
+                        <p class="countdown__date">{event.day} de diciembre</p>
+                    </div>
+                </div>
+
+                <div class="countdown__units" role="timer">
+                    {units.map((unit, i) => (
+                        <>
+                            {i > 0 && <span class="countdown__sep" aria-hidden="true">:</span>}
+                            <div class="countdown__unit">
+                                <span class="countdown__value" data-unit={unit.key}>--</span>
+                                <span class="countdown__label">{unit.label}</span>
+                            </div>
+                        </>
+                    ))}
+                </div>
+
+                <p class="countdown__today christmas-text" hidden />
+            </div>
+        ))
+    }
+</section>
+
+<script>
+    const rows = document.querySelectorAll<HTMLElement>("[data-countdown]");
+    const pad = (n: number) => String(n).padStart(2, "0");
+
+    const update = () => {
+        const now = new Date();
+
+        for (const row of rows) {
+            const month = Number(row.dataset.month) - 1;
+            const day = Number(row.dataset.day);
+            const units = row.querySelector<HTMLElement>(".countdown__units")!;
+            const today = row.querySelector<HTMLElement>(".countdown__today")!;
+
+            // Durante todo el día del evento se muestra el mensaje en vez del contador
+            const isToday = now.getMonth() === month && now.getDate() === day;
+            units.hidden = isToday;
+            today.hidden = !isToday;
+            if (isToday) {
+                today.textContent = row.dataset.today ?? "";
+                continue;
+            }
+
+            let target = new Date(now.getFullYear(), month, day);
+            if (target <= now) target = new Date(now.getFullYear() + 1, month, day);
+
+            const total = Math.floor((target.getTime() - now.getTime()) / 1000);
+            const values: Record<string, string> = {
+                days: String(Math.floor(total / 86400)),
+                hours: pad(Math.floor((total % 86400) / 3600)),
+                minutes: pad(Math.floor((total % 3600) / 60)),
+                seconds: pad(total % 60),
+            };
+
+            for (const el of row.querySelectorAll<HTMLElement>("[data-unit]")) {
+                const value = values[el.dataset.unit!];
+                if (el.textContent !== value) el.textContent = value;
+            }
+        }
+    };
+
+    update();
+    setInterval(update, 1000);
+</script>
+
+<style lang="scss">
+    .countdown {
+        inline-size: 100%;
+        max-width: 920px;
+        padding-block: 0;
+    }
+
+    .countdown__row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 12px 32px;
+        padding-block: clamp(18px, 3vw, 28px);
+
+        // Línea dorada que se desvanece hacia los bordes, entre filas
+        & + & {
+            border-block-start: 1px solid transparent;
+            border-image: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgb(212 175 55 / 0.7) 20%,
+                    rgb(212 175 55 / 0.7) 80%,
+                    transparent
+                )
+                1;
+        }
+    }
+
+    .countdown__heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .countdown__emoji {
+        font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem);
+        line-height: 1;
+        filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35));
+    }
+
+    .countdown__title {
+        margin: 0;
+        font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem);
+        line-height: 1;
+    }
+
+    .countdown__date {
+        margin: 6px 0 0;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    .countdown__units {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(4px, 1.2vw, 12px);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .countdown__unit {
+        display: grid;
+        justify-items: center;
+        min-inline-size: 2.2ch;
+    }
+
+    .countdown__value,
+    .countdown__sep {
+        font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+    }
+
+    .countdown__sep {
+        color: var(--primary);
+        opacity: 0.8;
+    }
+
+    .countdown__label {
+        margin-block-start: 6px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--primary);
+    }
+
+    .countdown__today {
+        margin: 0;
+        font-size: clamp(2rem, 1.2rem + 3vw, 3rem);
+        line-height: 1.1;
+    }
+
+    // Pantallas angostas: título arriba y números abajo, centrados
+    @media (max-width: 640px) {
+        .countdown__row {
+            grid-template-columns: 1fr;
+            justify-items: center;
+            text-align: center;
+        }
+    }
+</style>
