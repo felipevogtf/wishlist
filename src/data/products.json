@@ -1,5 +1,31 @@
 [
   {
+    "title": "Dock GuliKit para Nintendo Switch 2",
+    "description": "Base portátil con salida HDMI 4K 60Hz, carga rápida PD de 100W y refrigeración mejorada. Compatible con Switch, Switch OLED y Switch 2.",
+    "url": "https://es.aliexpress.com/item/1005012522435403.html",
+    "video": "assets/videos/gulikit_dock.mp4",
+    "price": "$30.400 CLP con envío",
+    "shipping": "10 a 16 días",
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/Sd3445658228d49b5bad9143e95bdbea5y.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S3ddc2a151c1c499aa8b59ea941773c43b.jpg",
+      "https://ae-pic-a1.aliexpress-media.com/kf/S2fa68c1a7f654e3a89e5f548b43e2c39r.jpg"
+    ]
+  },
+  {
+    "title": "Audífonos inalámbricos Sony WF-G700N - Blanco",
+    "description": "Audífonos in-ear con cancelación de ruido, micrófono incorporado y estuche de carga. Hasta 20 horas de batería y conexión Bluetooth. Vendidos por la tienda oficial de Sony.",
+    "url": "https://www.mercadolibre.cl/auriculares-bluetooth-inalambricos-sony-wf-g700n-nc-color-blanco/p/MLC37826640?pdp_filters=item_id%3AMLC3955979042",
+    "video": "",
+    "price": "$129.990 CLP",
+    "shipping": "Gratis, ~1 día",
+    "images": [
+      "https://http2.mlstatic.com/D_NQ_NP_2X_747008-MLU77147913389_062024-F.webp",
+      "https://http2.mlstatic.com/D_NQ_NP_2X_974770-MLU77147913397_062024-F.webp",
+      "https://http2.mlstatic.com/D_NQ_NP_2X_626223-MLU77148107241_062024-F.webp"
+    ]
+  },
+  {
     "title": "Yakuza 0 Director's Cut - Nintendo Switch 2",
     "description": "Drama criminal en el Japón de 1988 con Kazuma Kiryu y Goro Majima. La versión Director's Cut suma escenas inéditas y el modo online Red Light Raid. Subtítulos en español.",
     "url": "https://www.weplay.cl/yakuza-0-director-s-cut-switch-2.html",
@@ -61,19 +87,6 @@
       "https://m.media-amazon.com/images/I/715+gEiTloL._AC_SL1000_.jpg",
       "https://m.media-amazon.com/images/I/71GCVJ55-8L._AC_SL1000_.jpg",
       "https://m.media-amazon.com/images/I/71MEUpWr09L._AC_SL1000_.jpg"
-    ]
-  },
-  {
-    "title": "Dock GuliKit para Nintendo Switch 2",
-    "description": "Base portátil con salida HDMI 4K 60Hz, carga rápida PD de 100W y refrigeración mejorada. Compatible con Switch, Switch OLED y Switch 2.",
-    "url": "https://es.aliexpress.com/item/1005012522435403.html",
-    "video": "assets/videos/gulikit_dock.mp4",
-    "price": "$30.400 CLP con envío",
-    "shipping": "10 a 16 días",
-    "images": [
-      "https://ae-pic-a1.aliexpress-media.com/kf/Sd3445658228d49b5bad9143e95bdbea5y.jpg",
-      "https://ae-pic-a1.aliexpress-media.com/kf/S3ddc2a151c1c499aa8b59ea941773c43b.jpg",
-      "https://ae-pic-a1.aliexpress-media.com/kf/S2fa68c1a7f654e3a89e5f548b43e2c39r.jpg"
     ]
   },
   {
